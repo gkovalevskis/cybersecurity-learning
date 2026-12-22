@@ -147,4 +147,22 @@ This document provides a structured reference to common Linux terminology used i
 ## 9. Key Takeaways
 
 - Linux is widely used in servers, cloud environments, and cybersecurity operations.
-- The kernel manages hardware and
+- The kernel manages hardware and system resources.
+- The file system organizes data through directories and files.
+- User accounts, groups, and permissions control access to system resources.
+- Processes and services perform tasks and provide system functionality.
+- Linux commands support system administration and troubleshooting.
+- Security concepts such as authentication, authorization, auditing, and system hardening help protect Linux systems.
+
+## 10. Knowledge Check
+
+1. What is the main responsibility of the Linux kernel?
+2. What is the difference between an absolute path and a relative path?
+3. What is the purpose of the root user?
+4. What do the `r`, `w`, and `x` permission symbols represent?
+5. What is the difference between a process and a service?
+6. Which command displays the current working directory?
+7. What is the purpose of the `grep` command?
+8. What information is commonly stored in the `/var/log` directory?
+9. What is the principle of least privilege?
+10. Why is system hardening important in cybersecurity?
