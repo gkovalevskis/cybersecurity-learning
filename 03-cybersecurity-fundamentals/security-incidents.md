@@ -121,4 +121,132 @@ Important questions during incident analysis include:
 - What happened?
 - Which systems or accounts were affected?
 - How was the incident detected?
-- What was the root
+- What was the root cause of the incident?
+- Was sensitive information exposed?
+- What actions were taken to contain the incident?
+- How was normal operation restored?
+- What security improvements are needed?
+
+Incident analysis should be based on collected evidence, system logs, monitoring data, and documented observations.
+
+## 7. Evidence Collection and Documentation
+
+Evidence collection is an important part of incident investigation.
+
+Security teams should preserve relevant information to support accurate analysis and future investigation.
+
+Examples of digital evidence include:
+
+- System logs.
+- Authentication records.
+- Network activity records.
+- Security alerts.
+- File metadata.
+- System configuration records.
+
+Important documentation principles:
+
+- Record the date and time of relevant events.
+- Identify affected systems and accounts.
+- Document actions taken during the investigation.
+- Preserve original evidence whenever possible.
+- Restrict access to sensitive investigation records.
+- Maintain a clear record of evidence handling.
+
+Evidence should be collected and handled according to organizational procedures and applicable legal requirements.
+
+## 8. Incident Response Best Practices
+
+Organizations should follow established procedures when responding to security incidents.
+
+Important best practices include:
+
+- Establish a documented incident response plan.
+- Define responsibilities within the response team.
+- Monitor systems and network activity.
+- Report suspicious activity promptly.
+- Preserve relevant evidence.
+- Limit the impact of confirmed incidents.
+- Restore systems using trusted sources.
+- Review incidents and improve security controls.
+- Conduct regular security awareness training.
+
+## 9. Security Incident Assessment
+
+The following checklist can help organizations evaluate their incident response readiness.
+
+### Preparation
+
+- [ ] An incident response plan exists.
+- [ ] Responsibilities are clearly defined.
+- [ ] Security monitoring is implemented.
+- [ ] Relevant contact information is available.
+
+### Detection and Analysis
+
+- [ ] Security events are monitored.
+- [ ] Suspicious activity can be reported.
+- [ ] Investigation procedures are documented.
+- [ ] Relevant evidence can be preserved.
+
+### Response and Recovery
+
+- [ ] Incident containment procedures exist.
+- [ ] Recovery procedures are documented.
+- [ ] Affected systems can be restored.
+- [ ] Lessons learned are documented.
+
+## 10. Knowledge Assessment
+
+1. What is a security incident?
+2. What is the difference between a security event and a security incident?
+3. Name three common types of security incidents.
+4. What are the main causes of cybersecurity incidents?
+5. What are the six stages of the incident response lifecycle described in this document?
+6. Why is evidence collection important during an investigation?
+7. What information should be included in an incident report?
+8. Why should organizations document lessons learned?
+9. What is the purpose of incident containment?
+10. Why is an incident response plan important?
+
+## 11. Lab and Practical Application
+
+Use the knowledge from this document to analyze a hypothetical security incident in an authorized training environment.
+
+### Scenario
+
+An organization receives an alert indicating unusual login activity involving one of its employee accounts.
+
+### Tasks
+
+1. Identify the information that should be collected during the initial investigation.
+2. Determine which systems and accounts may require examination.
+3. Explain how the organization should assess whether the activity represents a security incident.
+4. Describe appropriate incident containment considerations.
+5. Identify what evidence should be preserved.
+6. Explain how the organization should document its findings.
+7. Recommend security improvements that could reduce similar risks in the future.
+
+### Expected Result
+
+You should understand how incident response principles can be applied to a realistic cybersecurity scenario.
+
+## 12. Summary
+
+Security incidents can affect the confidentiality, integrity, and availability of information and systems.
+
+Understanding common incident types, their causes, potential impacts, and response procedures is essential for effective cybersecurity management.
+
+This document introduced:
+
+- Common security incident types.
+- Causes and impacts of incidents.
+- The incident response lifecycle.
+- Incident analysis.
+- Evidence collection and documentation.
+- Incident response best practices.
+- Security incident assessment.
+
+These concepts provide a foundation for further learning in security operations, incident investigation, and cybersecurity risk management.
+
+**End of Document**
