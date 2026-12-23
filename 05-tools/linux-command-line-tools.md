@@ -1,121 +1,307 @@
-# Nmap
+# Linux Command Line Tools
 
-## 1. Overview
+## Overview
 
-Nmap (Network Mapper) is an open-source tool used for network discovery and security auditing.
+Linux command-line tools are essential for system administration, troubleshooting, monitoring, and cybersecurity operations.
 
-It helps administrators understand which devices and services are present in an authorized network environment.
+They allow users to interact with the operating system, inspect system information, manage files, monitor processes, and analyze network connectivity.
 
-Nmap is commonly used by network administrators and cybersecurity professionals.
+This document introduces commonly used Linux command-line tools.
 
-## 2. Main Purpose
+## 1. File and Directory Management
 
-Nmap can be used to:
+### ls
+Lists files and directories.
 
-- Identify devices in an authorized network.
-- Discover available network services.
-- Review network configurations.
-- Support network inventory management.
-- Assist with security assessments.
-- Identify services that may require further investigation.
+```bash
+ls
+ls -la
+```
 
-## 3. Key Features
+### pwd
+Displays the current working directory.
 
-| Feature | Description |
-|---|---|
-| Host Discovery | Identifies active devices in a network |
-| Port Scanning | Checks which network ports are accessible |
-| Service Detection | Helps identify services running on devices |
-| Operating System Detection | Attempts to identify an operating system |
-| Network Inventory | Supports documentation of network devices |
-| Output Reporting | Provides results for further analysis |
+```bash
+pwd
+```
 
-## 4. Important Concepts
+### cd
+Changes the current directory.
 
-### IP Address
+```bash
+cd /home/user
+```
 
-An IP address identifies a device on an IP network.
+### mkdir
+Creates a new directory.
 
-### Port
+```bash
+mkdir test-directory
+```
 
-A port is a logical communication endpoint used by network services.
+### cp
+Copies files or directories.
 
-### Service
+```bash
+cp file.txt backup.txt
+```
 
-A service is an application or process that provides functionality over a network.
+### mv
+Moves or renames files.
 
-### Open Port
+```bash
+mv old-name.txt new-name.txt
+```
 
-An open port indicates that a service is accepting network connections.
+### rm
+Removes files or directories. Use carefully because deleted files may not be recoverable.
 
-### Closed Port
+```bash
+rm file.txt
+```
 
-A closed port indicates that the device is reachable but no service is accepting connections on that port.
+## 2. File Inspection and Text Processing
 
-### Filtered Port
+### cat
+Displays file contents.
 
-A filtered port means that network filtering prevents Nmap from determining whether the port is open or closed.
+```bash
+cat file.txt
+```
 
-## 5. Practical Applications
+### less
+Displays large files page by page.
 
-Nmap can support defensive security activities such as:
+```bash
+less /var/log/syslog
+```
 
-- Maintaining an inventory of authorized network devices.
-- Identifying unexpected network services.
-- Reviewing network exposure.
-- Supporting vulnerability management.
-- Verifying network configuration changes.
+### grep
+Searches for specific text in files.
 
-All network assessments must be performed only with appropriate authorization.
+```bash
+grep "error" application.log
+```
 
-## 6. Interpreting Results
+### head
+Displays the first lines of a file.
 
-When reviewing Nmap results, consider:
+```bash
+head -n 10 file.txt
+```
 
-- Which devices were identified?
-- Which services were detected?
-- Are the identified services expected?
-- Are unnecessary services exposed?
-- Do the results match the organization's network inventory?
-- Is further investigation required?
+### tail
+Displays the last lines of a file.
 
-A detected open port does not automatically indicate a vulnerability.
+```bash
+tail -n 20 application.log
+```
 
-## 7. Security Considerations
+## 3. System Information and Monitoring
 
-Nmap is a powerful network assessment tool.
+### uname
+Displays system information.
 
-Responsible use requires:
+```bash
+uname -a
+```
 
-- Written or clearly established authorization.
-- A defined assessment scope.
-- Respect for network policies.
-- Avoiding disruption to network services.
-- Protecting collected information.
-- Documenting findings accurately.
+### hostname
+Displays the system hostname.
 
-## 8. Advantages and Limitations
+```bash
+hostname
+```
 
-### Advantages
+### whoami
+Displays the current username.
 
-- Free and open-source.
-- Supports many network environments.
-- Provides useful network discovery information.
-- Helps administrators understand network exposure.
-- Supports security auditing.
+```bash
+whoami
+```
 
-### Limitations
+### uptime
+Shows how long the system has been running.
 
-- Requires networking knowledge.
-- Results may need additional verification.
-- Network firewalls can affect results.
-- It does not automatically identify every security vulnerability.
-- Incorrect or unauthorized use can disrupt systems or violate policies.
+```bash
+uptime
+```
 
-## 9. Conclusion
+### free
+Displays memory usage.
 
-Nmap is a widely used network discovery and security auditing tool.
+```bash
+free -h
+```
 
-It helps administrators identify devices, review available services, and understand network exposure.
+### df
+Displays filesystem disk space usage.
 
-When used responsibly in authorized environments, Nmap supports network administration and defensive cybersecurity.
+```bash
+df -h
+```
+
+### du
+Displays directory or file space usage.
+
+```bash
+du -sh /home/user
+```
+
+## 4. Process Management
+
+### ps
+Displays running processes.
+
+```bash
+ps aux
+```
+
+### top
+Provides real-time process and system resource information.
+
+```bash
+top
+```
+
+### pgrep
+Searches for processes by name.
+
+```bash
+pgrep ssh
+```
+
+### kill
+Sends a signal to a process.
+
+```bash
+kill PID
+```
+
+Use the correct process ID and understand the signal before terminating a process.
+
+## 5. Network Diagnostic Tools
+
+### ip
+Displays and manages network interface and routing information.
+
+```bash
+ip addr
+ip route
+```
+
+### ping
+Tests network connectivity to another host.
+
+```bash
+ping -c 4 example.com
+```
+
+### ss
+Displays socket and network connection information.
+
+```bash
+ss -tuln
+```
+
+### curl
+Transfers data to or from a URL.
+
+```bash
+curl -I https://example.com
+```
+
+### traceroute
+Shows the network path to a destination.
+
+```bash
+traceroute example.com
+```
+
+The traceroute command may need to be installed separately.
+
+## 6. User and Permission Information
+
+### id
+Displays user and group identifiers.
+
+```bash
+id
+```
+
+### groups
+Displays the groups of the current user.
+
+```bash
+groups
+```
+
+### chmod
+Changes file permissions.
+
+```bash
+chmod 644 file.txt
+```
+
+### chown
+Changes file ownership.
+
+```bash
+chown user:user file.txt
+```
+
+Permission and ownership changes should only be performed when necessary and with appropriate authorization.
+
+## 7. Log Analysis
+
+System logs are important for troubleshooting and cybersecurity monitoring.
+
+Common commands include:
+
+```bash
+journalctl
+journalctl -n 50
+journalctl -p err
+```
+
+On systems using systemd, journalctl provides access to system journal logs.
+
+## 8. Package Management
+
+Package management tools allow users to install, update, and remove software.
+
+### APT (Debian and Ubuntu)
+
+```bash
+apt list --installed
+apt search package-name
+```
+
+Installing or updating packages requires appropriate permissions and should be done in accordance with system administration procedures.
+
+## 9. Cybersecurity Applications
+
+Linux command-line tools are useful for:
+
+- Monitoring system activity.
+- Investigating suspicious processes.
+- Reviewing system logs.
+- Checking network connectivity.
+- Inspecting file permissions.
+- Identifying resource usage.
+- Troubleshooting system problems.
+
+## 10. Best Practices
+
+- Understand commands before executing them.
+- Use administrative privileges only when necessary.
+- Verify file paths before modifying or deleting files.
+- Avoid executing unknown scripts.
+- Review command output carefully.
+- Use official documentation when learning new tools.
+
+## Conclusion
+
+Linux command-line tools provide an essential foundation for system administration and cybersecurity.
+
+Learning these commands helps users understand operating system behavior, troubleshoot technical problems, and perform basic security investigations.
