@@ -4,7 +4,7 @@
 
 This practical lab introduces Secure Shell (SSH) and its role in securing remote access to Linux systems.
 
-SSH is a network protocol that allows users and administrators to securely connect to remote computers, execute commands, and transfer files over an encrypted connection.
+SSH is a network protocol that provides encrypted communication between a client and a remote server. It allows users and administrators to securely connect to remote computers, execute commands, and transfer files.
 
 The exercises focus on understanding SSH, inspecting its configuration, reviewing authentication methods, and identifying common security risks.
 
@@ -16,8 +16,9 @@ After completing this lab, you should be able to:
 - Understand how SSH connections work.
 - Identify SSH client and server components.
 - Inspect SSH configuration files.
-- Understand password-based and key-based authentication.
+- Understand password-based and public key authentication.
 - Identify common SSH security risks.
+- Inspect SSH authentication logs.
 - Recognize basic SSH security best practices.
 
 ## 3. Lab Environment
@@ -36,6 +37,8 @@ After completing this lab, you should be able to:
 - Kali Linux
 
 Perform all exercises only on systems you own or are authorized to inspect.
+
+Some commands may require administrative privileges.
 
 ## 4. Exercise 1 – Understand SSH
 
@@ -66,13 +69,19 @@ ssh -V
 Check whether the SSH client is available:
 
 ```bash
-which ssh
+command -v ssh
 ```
 
-Display SSH command help:
+Review the SSH manual:
 
 ```bash
-ssh -h
+man ssh
+```
+
+Display SSH usage information:
+
+```bash
+ssh
 ```
 
 ### Tasks
@@ -80,7 +89,7 @@ ssh -h
 1. Identify the installed SSH client version.
 2. Locate the SSH executable.
 3. Review the available SSH command options.
-4. Explain why SSH is preferred over unencrypted remote access protocols.
+4. Explain why SSH is preferred over unencrypted remote access protocols such as Telnet.
 
 ### Expected Result
 
@@ -109,7 +118,7 @@ systemctl status sshd
 Check whether the SSH server package is installed on Ubuntu or Debian:
 
 ```bash
-dpkg -l | grep openssh-server
+dpkg -l openssh-server
 ```
 
 Check whether SSH is listening on its default port:
@@ -129,6 +138,8 @@ ss -tuln | grep ':22'
 
 You should understand how to inspect SSH installation and service status.
 
+**Note:** A missing service or listening port does not necessarily indicate a problem. The SSH server may not be installed or enabled.
+
 ## 6. Exercise 3 – Explore SSH Configuration
 
 ### Objective
@@ -141,6 +152,12 @@ Understand where SSH configuration files are stored and what they control.
 
 ```text
 /etc/ssh/sshd_config
+```
+
+Additional server configuration files may be stored in:
+
+```text
+/etc/ssh/sshd_config.d/
 ```
 
 **SSH client configuration:**
@@ -167,6 +184,12 @@ Inspect the client configuration:
 
 ```bash
 less /etc/ssh/ssh_config
+```
+
+List additional server configuration files:
+
+```bash
+ls -la /etc/ssh/sshd_config.d/
 ```
 
 Check the effective SSH server configuration:
@@ -206,10 +229,10 @@ Security considerations:
 
 ### Public Key Authentication
 
-SSH key-based authentication uses a cryptographic key pair:
+SSH public key authentication uses a cryptographic key pair:
 
 - **Private key:** Kept securely by the user.
-- **Public key:** Placed on the remote server.
+- **Public key:** Can be placed on the remote server.
 
 The private key must never be shared with other users.
 
@@ -221,27 +244,27 @@ List SSH-related files in the user's home directory:
 ls -la ~/.ssh/
 ```
 
-Display available public keys:
+List available public keys:
 
 ```bash
-ls ~/.ssh/*.pub
+find ~/.ssh -maxdepth 1 -type f -name '*.pub'
 ```
 
-Inspect public key information:
+Inspect a public key fingerprint (if the key exists):
 
 ```bash
 ssh-keygen -lf ~/.ssh/id_ed25519.pub
 ```
 
-If the file does not exist, the command may return an error. This simply means that the specified public key is not available.
+If the specified file does not exist, the command may return an error. This simply means that the specified public key is not available.
 
 ### Tasks
 
-1. Explain the difference between password and key-based authentication.
+1. Explain the difference between password and public key authentication.
 2. Identify the purpose of a private key.
 3. Identify the purpose of a public key.
 4. Explain why private keys must be protected.
-5. Describe why key-based authentication is commonly used in server administration.
+5. Describe why public key authentication is commonly used in server administration.
 
 ### Expected Result
 
@@ -297,6 +320,8 @@ sudo sshd -T | grep passwordauthentication
 
 You should understand how SSH configuration options influence remote access security.
 
+**Important:** The main configuration file may include additional configuration files. A setting that is not explicitly displayed in the main file may still have an effective default or be defined in an included file.
+
 ## 9. Exercise 6 – Review SSH Logs
 
 ### Objective
@@ -305,9 +330,7 @@ Understand how SSH authentication activity can be monitored.
 
 ### Commands
 
-On systems using systemd:
-
-Display SSH service logs:
+On systems using systemd, display SSH service logs:
 
 ```bash
 sudo journalctl -u ssh
@@ -343,6 +366,8 @@ sudo journalctl -u ssh -n 20
 
 You should understand how SSH logs can support security monitoring and incident investigation.
 
+**Note:** Log locations and availability depend on the Linux distribution and logging configuration.
+
 ## 10. Exercise 7 – SSH Security Assessment
 
 ### Objective
@@ -371,6 +396,7 @@ Perform a basic SSH security review.
 6. What information can SSH logs provide?
 7. Why is it important to monitor failed authentication attempts?
 8. How can outdated SSH software affect system security?
+9. Why should SSH configuration changes be tested before deployment?
 
 ## 11. Lab Summary
 
@@ -397,5 +423,6 @@ SSH security is an important part of Linux administration and cybersecurity beca
 - Monitor authentication logs.
 - Apply security updates.
 - Test configuration changes in a controlled environment before deploying them.
+- Avoid changing remote SSH settings without ensuring that authorized access will remain available.
 
 **End of Lab**
