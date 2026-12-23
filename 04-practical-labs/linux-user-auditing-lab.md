@@ -1,3 +1,4 @@
+
 # Linux User Auditing Lab
 
 ## 1. Lab Overview
@@ -163,7 +164,7 @@ Administrative access should be granted only when necessary.
 Check whether sudo is available:
 
 ```bash
-which sudo
+command -v sudo
 ```
 
 Display the current user's sudo privileges:
@@ -289,10 +290,18 @@ Review failed login attempts where the system provides this information:
 sudo lastb
 ```
 
-Display recent authentication events on systemd-based systems:
+Review recent SSH authentication events on systems using the systemd journal.
+
+On Ubuntu and some Debian-based systems:
 
 ```bash
 sudo journalctl -u ssh -n 50
+```
+
+On systems where the SSH service is named `sshd`:
+
+```bash
+sudo journalctl -u sshd -n 50
 ```
 
 ### Tasks
@@ -330,10 +339,10 @@ An unusual configuration does not automatically indicate malicious activity. Fin
 
 ### Commands
 
-List accounts with a login shell:
+List accounts whose configured shell is not `nologin` or `false`:
 
 ```bash
-grep -E '/bin/(bash|sh|zsh)$' /etc/passwd
+getent passwd | awk -F: '$7 !~ /(nologin|false)$/ {print $1, $7}'
 ```
 
 Review administrative group membership:
@@ -354,9 +363,11 @@ Review login history:
 last
 ```
 
+**Important:** The shell command above identifies accounts whose configured shell is not named `nologin` or `false`. This is a starting point for review, not proof that an account belongs to a person or is suspicious. Some system and service accounts may also have other shells configured.
+
 ### Tasks
 
-1. Identify accounts with interactive login shells.
+1. Identify accounts whose configured shell may allow interactive login.
 2. Review administrative group membership.
 3. Identify accounts requiring additional investigation.
 4. Explain why unexpected accounts should be investigated.
