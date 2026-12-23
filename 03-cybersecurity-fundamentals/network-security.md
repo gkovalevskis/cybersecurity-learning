@@ -1,4 +1,4 @@
-# Network Security# Network SecurityNetwork Security# Network Security
+# Network Security
 
 ## 1. What is Network Security?
 
